@@ -1,0 +1,50 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: lamaran
+      POSTGRES_PASSWORD: lamaran
+      POSTGRES_DB: lamaran
+    ports:
+      - '5436:5432'
+    volumes:
+      - db-data:/var/lib/postgresql/data
+      - ./docker/create-test-db.sql:/docker-entrypoint-initdb.d/create-test-db.sql:ro
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U lamaran']
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+  # Menjalankan migrasi dan menyiapkan akun demo, lalu selesai.
+  migrate:
+    build:
+      context: .
+      target: build
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://lamaran:lamaran@db:5432/lamaran
+    command: sh -c "npx tsx scripts/migrate.ts && npx tsx --conditions=react-server scripts/seed.ts"
+
+  app:
+    build:
+      context: .
+      target: runtime
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    environment:
+      DATABASE_URL: postgres://lamaran:lamaran@db:5432/lamaran
+      PAYMENT_WEBHOOK_SECRET: ${PAYMENT_WEBHOOK_SECRET:-rahasia-webhook-simulasi-lokal-ganti-ini}
+      APP_URL: http://localhost:3000
+      OLLAMA_URL: http://host.docker.internal:11434
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen2.5:7b}
+    extra_hosts:
+      - 'host.docker.internal:host-gateway'
+    ports:
+      - '3000:3000'
+
+volumes:
+  db-data:

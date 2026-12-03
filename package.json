@@ -1,0 +1,61 @@
+{
+  "name": "pelacak-lamaran",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "Pelacak lamaran kerja dengan pengingat follow-up, statistik, dan pencocok CV dengan lowongan.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.19",
+    "npm": ">=11"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "db:migrate": "tsx scripts/migrate.ts",
+    "db:seed": "tsx --conditions=react-server scripts/seed.ts",
+    "db:generate": "drizzle-kit generate",
+    "test": "vitest run --project unit",
+    "test:integration": "vitest run --project integrasi",
+    "test:e2e": "playwright test",
+    "eval": "tsx evals/cv-match/run.ts",
+    "eval:llm": "tsx --conditions=react-server evals/cv-match/run-llm.ts",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "dependencies": {
+    "@internationalized/date": "^3.12.4",
+    "@node-rs/argon2": "^2.2.2",
+    "drizzle-orm": "^0.45.4",
+    "lucide-react": "^1.84.0",
+    "next": "16.4.6",
+    "postgres": "^4.1.1",
+    "react": "19.3.0",
+    "react-aria-components": "^1.22.1",
+    "react-dom": "19.3.0",
+    "server-only": "^0.0.1",
+    "unpdf": "^2.2.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.13.0",
+    "@playwright/test": "^1.65.1",
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "dotenv": "^18.0.10",
+    "drizzle-kit": "^0.31.11",
+    "eslint": "^9",
+    "eslint-config-next": "16.4.6",
+    "prettier": "^3.10.1",
+    "prettier-plugin-tailwindcss": "^0.8.1",
+    "tailwindcss": "4.3.3",
+    "tsx": "^4.23.15",
+    "typescript": "^5",
+    "vitest": "^4.1.12"
+  }
+}

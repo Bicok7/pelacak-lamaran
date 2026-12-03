@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /dasbor
+Disallow: /lamaran
+Disallow: /cv
+Disallow: /cocokkan
+Disallow: /statistik
+Disallow: /paket

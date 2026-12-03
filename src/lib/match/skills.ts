@@ -1,0 +1,156 @@
+type SkillCategory = 'teknis' | 'alat' | 'nonteknis' | 'bahasa';
+
+export type Skill = {
+  id: string;
+  label: string;
+  category: SkillCategory;
+  /** Semua dalam huruf kecil. Alias pendek yang ambigu (go, r, c) sengaja tidak dipakai. */
+  aliases: string[];
+};
+
+const s = (id: string, label: string, category: SkillCategory, aliases: string[] = []): Skill => ({
+  id,
+  label,
+  category,
+  aliases: [label.toLowerCase(), ...aliases],
+});
+
+export const SKILLS: Skill[] = [
+  // Bahasa pemrograman
+  s('javascript', 'JavaScript', 'teknis', ['js', 'es6']),
+  s('typescript', 'TypeScript', 'teknis', ['ts']),
+  s('python', 'Python', 'teknis'),
+  s('java', 'Java', 'teknis'),
+  s('kotlin', 'Kotlin', 'teknis'),
+  s('golang', 'Golang', 'teknis', ['go lang', 'go language']),
+  s('php', 'PHP', 'teknis'),
+  s('csharp', 'C#', 'teknis', ['c sharp', 'csharp']),
+  s('cpp', 'C++', 'teknis', ['cpp']),
+  s('dart', 'Dart', 'teknis'),
+  s('swift', 'Swift', 'teknis'),
+  s('ruby', 'Ruby', 'teknis'),
+  s('rust', 'Rust', 'teknis'),
+  s('sql', 'SQL', 'teknis'),
+  s('html', 'HTML', 'teknis', ['html5']),
+  s('css', 'CSS', 'teknis', ['css3', 'sass', 'scss']),
+  s('r-lang', 'Bahasa R', 'teknis', ['r programming', 'rstudio']),
+
+  // Framework dan pustaka
+  s('react', 'React', 'teknis', ['react.js', 'reactjs', 'react js']),
+  s('nextjs', 'Next.js', 'teknis', ['nextjs', 'next js']),
+  s('vue', 'Vue.js', 'teknis', ['vue', 'vuejs', 'nuxt']),
+  s('angular', 'Angular', 'teknis'),
+  s('svelte', 'Svelte', 'teknis', ['sveltekit']),
+  s('tailwind', 'Tailwind CSS', 'teknis', ['tailwind', 'tailwindcss']),
+  s('nodejs', 'Node.js', 'teknis', ['nodejs', 'node js']),
+  s('express', 'Express.js', 'teknis', ['expressjs']),
+  s('nestjs', 'NestJS', 'teknis', ['nest.js']),
+  s('django', 'Django', 'teknis'),
+  s('flask', 'Flask', 'teknis'),
+  s('fastapi', 'FastAPI', 'teknis'),
+  s('spring', 'Spring Boot', 'teknis', ['spring', 'springboot']),
+  s('laravel', 'Laravel', 'teknis'),
+  s('codeigniter', 'CodeIgniter', 'teknis', ['ci4']),
+  s('dotnet', '.NET', 'teknis', ['asp.net', 'dotnet', '.net core']),
+  s('flutter', 'Flutter', 'teknis'),
+  s('react-native', 'React Native', 'teknis'),
+  s('android', 'Android', 'teknis', ['jetpack compose']),
+  s('ios', 'iOS', 'teknis', ['swiftui', 'uikit']),
+  s('redux', 'Redux', 'teknis', ['zustand']),
+
+  // Data dan ML
+  s('postgresql', 'PostgreSQL', 'teknis', ['postgres']),
+  s('mysql', 'MySQL', 'teknis', ['mariadb']),
+  s('mongodb', 'MongoDB', 'teknis', ['mongo']),
+  s('redis', 'Redis', 'teknis'),
+  s('elasticsearch', 'Elasticsearch', 'teknis', ['opensearch']),
+  s('kafka', 'Kafka', 'teknis', ['apache kafka']),
+  s('rabbitmq', 'RabbitMQ', 'teknis'),
+  s('pandas', 'pandas', 'teknis'),
+  s('numpy', 'NumPy', 'teknis'),
+  s('scikit-learn', 'scikit-learn', 'teknis', ['sklearn']),
+  s('tensorflow', 'TensorFlow', 'teknis', ['keras']),
+  s('pytorch', 'PyTorch', 'teknis'),
+  s('machine-learning', 'Machine Learning', 'teknis', ['pembelajaran mesin', 'ml engineer']),
+  s('deep-learning', 'Deep Learning', 'teknis'),
+  s('nlp', 'NLP', 'teknis', ['natural language processing', 'pemrosesan bahasa alami']),
+  s('llm', 'LLM', 'teknis', ['large language model', 'generative ai', 'genai', 'rag']),
+  s('statistics', 'Statistik', 'teknis', [
+    'statistics',
+    'statistika',
+    'statistical analysis',
+    'a/b testing',
+    'a/b test',
+  ]),
+  s('data-analysis', 'Analisis Data', 'teknis', ['data analysis', 'analisa data', 'data analytics']),
+  s('data-visualization', 'Visualisasi Data', 'teknis', ['data visualization', 'visualisasi data', 'dashboard bi']),
+  s('etl', 'ETL', 'teknis', ['data pipeline', 'elt']),
+  s('airflow', 'Airflow', 'alat', ['apache airflow']),
+  s('dbt', 'dbt', 'alat'),
+  s('spark', 'Spark', 'teknis', ['pyspark', 'apache spark']),
+  s('bigquery', 'BigQuery', 'alat'),
+
+  // Infrastruktur
+  s('docker', 'Docker', 'alat', ['container', 'kontainer']),
+  s('kubernetes', 'Kubernetes', 'alat', ['k8s']),
+  s('aws', 'AWS', 'alat', ['amazon web services', 'ec2', 's3', 'lambda']),
+  s('gcp', 'GCP', 'alat', ['google cloud', 'google cloud platform']),
+  s('azure', 'Azure', 'alat', ['microsoft azure']),
+  s('terraform', 'Terraform', 'alat'),
+  s('linux', 'Linux', 'alat', ['ubuntu', 'bash']),
+  s('git', 'Git', 'alat', ['github', 'gitlab', 'version control']),
+  s('ci-cd', 'CI/CD', 'alat', ['ci cd', 'github actions', 'jenkins', 'gitlab ci']),
+  s('rest-api', 'REST API', 'teknis', ['restful', 'rest', 'api']),
+  s('graphql', 'GraphQL', 'teknis'),
+  s('microservices', 'Microservices', 'teknis', ['microservice', 'mikroservis']),
+  s('testing', 'Automated Testing', 'teknis', [
+    'unit test',
+    'unit testing',
+    'integration test',
+    'tdd',
+    'pengujian otomatis',
+  ]),
+  s('jest', 'Jest', 'alat', ['vitest']),
+  s('playwright', 'Playwright', 'alat', ['cypress', 'selenium']),
+  s('firebase', 'Firebase', 'alat'),
+
+  // Alat bisnis, desain, pemasaran
+  s('excel', 'Excel', 'alat', ['microsoft excel', 'ms excel', 'spreadsheet', 'google sheets']),
+  s('power-bi', 'Power BI', 'alat', ['powerbi']),
+  s('tableau', 'Tableau', 'alat'),
+  s('looker', 'Looker Studio', 'alat', ['looker', 'google data studio', 'data studio']),
+  s('figma', 'Figma', 'alat'),
+  s('ui-ux', 'UI/UX Design', 'teknis', [
+    'ui/ux',
+    'ux design',
+    'ui design',
+    'user experience',
+    'user interface',
+    'wireframe',
+    'prototyping',
+  ]),
+  s('user-research', 'User Research', 'teknis', ['usability testing', 'riset pengguna']),
+  s('seo', 'SEO', 'teknis', ['search engine optimization']),
+  s('google-analytics', 'Google Analytics', 'alat', ['ga4']),
+  s('meta-ads', 'Meta Ads', 'alat', ['facebook ads', 'instagram ads']),
+  s('google-ads', 'Google Ads', 'alat', ['sem']),
+  s('content-marketing', 'Content Marketing', 'teknis', ['copywriting', 'content writing', 'konten']),
+  s('social-media', 'Social Media Marketing', 'teknis', ['social media', 'media sosial']),
+  s('accounting', 'Akuntansi', 'teknis', ['accounting', 'pembukuan', 'laporan keuangan']),
+  s('taxation', 'Perpajakan', 'teknis', ['pajak', 'brevet', 'taxation']),
+  s('jira', 'Jira', 'alat', ['trello', 'asana']),
+  s('agile', 'Agile/Scrum', 'nonteknis', ['agile', 'scrum', 'kanban', 'sprint']),
+
+  // Nonteknis dan bahasa
+  s('communication', 'Komunikasi', 'nonteknis', ['communication', 'komunikatif', 'communication skills']),
+  s('teamwork', 'Kerja Sama Tim', 'nonteknis', ['teamwork', 'team player', 'kerja tim', 'kolaborasi', 'collaboration']),
+  s('leadership', 'Kepemimpinan', 'nonteknis', ['leadership', 'memimpin tim', 'team lead']),
+  s('problem-solving', 'Problem Solving', 'nonteknis', [
+    'pemecahan masalah',
+    'analytical thinking',
+    'berpikir analitis',
+  ]),
+  s('project-management', 'Manajemen Proyek', 'nonteknis', ['project management', 'project manager']),
+  s('english', 'Bahasa Inggris', 'bahasa', ['english', 'toefl', 'ielts']),
+  s('mandarin', 'Bahasa Mandarin', 'bahasa', ['mandarin', 'hsk']),
+];

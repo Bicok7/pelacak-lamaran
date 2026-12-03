@@ -1,0 +1,8 @@
+drizzle
+.next
+node_modules
+docs
+*.md
+test-results
+playwright-report
+next-env.d.ts

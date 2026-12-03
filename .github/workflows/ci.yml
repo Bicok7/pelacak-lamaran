@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: lamaran
+          POSTGRES_PASSWORD: lamaran
+          POSTGRES_DB: lamaran_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U lamaran"
+          --health-interval 2s
+          --health-timeout 3s
+          --health-retries 20
+    env:
+      DATABASE_URL: postgres://lamaran:lamaran@localhost:5432/lamaran_test
+      TEST_DATABASE_URL: postgres://lamaran:lamaran@localhost:5432/lamaran_test
+      PAYMENT_WEBHOOK_SECRET: rahasia-ci-bukan-rahasia-sungguhan
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      # Lockfile dibuat dengan npm 11; npm 10 bawaan Node 22 menolaknya.
+      - run: npm install -g npm@11.6.2
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run test:integration
+      - name: Evaluasi pencocok CV (tanpa LLM)
+        run: npm run eval
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-results
+          path: test-results/
+          retention-days: 7
